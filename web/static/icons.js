@@ -1,0 +1,25 @@
+const paths = {
+ layers:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+ bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',history:'<path d="M3 11a9 9 0 1 1 2 6M3 5v6h6m3-4v5l3 2"/>',
+ book:'<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>',
+ archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9m-10 4h6"/>',
+ chevron:'<path d="m9 6 6 6-6 6"/>',left:'<path d="m15 6-6 6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4M17 9h4m-4 6h4"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+ flag:'<path d="M5 21V4q4-3 8 0 3 2 7 0v10q-4 2-7 0-4-3-8 0"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',checkcircle:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',filter:'<path d="M3 7h9m4 0h5M3 17h3m4 0h11"/><circle cx="14" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+ user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/>',calendar:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7 3v5m10-5v5M4 11h16"/>',
+ tag:'<path d="M3 4h8l10 9-8 8-10-10z"/><circle cx="7.5" cy="8" r="1"/>',spark:'<path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z"/>',
+ edit:'<path d="m4 16 12-12 4 4L8 20l-5 1zM13 7l4 4"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',
+ more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+ arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',undo:'<path d="M4 10h10a6 6 0 0 1 0 12M4 10l5-5M4 10l5 5"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',note:'<path d="M4 4h16v13H9l-5 4zM8 8h8m-8 4h5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',
+ folder:'<path d="M3 5h7l2 3h9v12H3z"/>',file:'<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',logout:'<path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+};
+export function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||'')+'</svg>';}
+export function hydrate(root=document){root.querySelectorAll('i[data-i]').forEach(i=>{i.outerHTML=icon(i.dataset.i);});}

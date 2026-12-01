@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203c33"><meta name="description" content="Рабочее место библиографа для проверки тематических рубрик каталога диафильмов.">
+  <title>Кадротека · Проверка рубрик</title>
+  <link rel="icon" href="/static/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css"><script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<div id="shell">
+ <div id="scrim" hidden></div>
+ <aside class="side" id="side">
+  <div class="brand"><img src="/static/assets/mark.svg" alt=""><div><strong>Кадротека</strong><small>Архив диафильмов</small></div></div>
+  <div class="side-rule"></div><div class="nav-label">Рабочее пространство</div>
+  <nav aria-label="Рабочее пространство">
+   <button class="nav active" data-view="queue"><i data-i="layers"></i><span>Проверка рубрик</span></button>
+   <button class="nav" data-view="saved"><i data-i="bookmark"></i><span>Отложенные</span><b id="saved-total" hidden>0</b></button>
+   <button class="nav" data-view="history"><i data-i="history"></i><span>Журнал решений</span></button>
+   <button class="nav" data-view="rubrics"><i data-i="book"></i><span>Справочник рубрик</span></button>
+  </nav>
+  <div class="side-bottom">
+   <div class="side-progress"><span>Прогресс проверки <b id="progress-pct">—</b></span><div class="track"><div id="progress-bar"></div></div><small id="progress-text">Загрузка каталога…</small></div>
+   <div class="profile"><div class="avatar" id="avatar">Б</div><div><strong id="profile-name">Библиограф</strong><small id="profile-type">Рабочее место</small></div><button class="plain" id="logout" aria-label="Выйти" hidden><i data-i="logout"></i></button></div>
+  </div>
+ </aside>
+ <div class="workspace">
+  <header class="top"><div class="crumbs"><button class="icon-btn mobile-menu" data-action="menu" aria-label="Открыть меню"><i data-i="menu"></i></button><i data-i="archive"></i><span>Архив</span><i data-i="chevron"></i><strong id="breadcrumb">Проверка рубрик</strong></div>
+   <div class="top-actions"><span class="connection" id="connection"><b></b>Подключение</span><button class="btn secondary" data-action="export"><i data-i="download"></i><span>Экспорт</span></button></div>
+  </header>
+  <main id="main" tabindex="-1">
+   <section class="hero"><div class="hero-copy"><div class="eyebrow hero-label"><span></span>Каталог диафильмов</div><h1 id="title">Проверка рубрик</h1><p id="subtitle">Тематическая разметка коллекции диафильмов</p></div><div class="hero-art"><img src="/static/assets/projector.webp" alt=""></div></section>
+   <section class="stats" id="stats" aria-label="Статистика каталога"></section>
+   <div id="view" aria-live="off"><p class="loading">Открываем каталог…</p></div>
+  </main>
+ </div>
+</div>
+<dialog id="dialog"><div id="dialog-content"></div></dialog>
+<div class="toast" role="status" aria-live="polite" hidden id="toast"></div>
+</body></html>
